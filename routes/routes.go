@@ -62,6 +62,13 @@ func SetupRouter() *gin.Engine {
 		admin.POST("/customs/:id", adminController.UpdateCustom)
 		admin.POST("/customs/:id/delete", adminController.DeleteCustom)
 
+		admin.GET("/categories", adminController.ListCategories)
+		admin.GET("/categories/create", adminController.ShowCreateCategory)
+		admin.POST("/categories", adminController.CreateCategory)
+		admin.GET("/categories/:id/edit", adminController.ShowEditCategory)
+		admin.POST("/categories/:id", adminController.UpdateCategory)
+		admin.POST("/categories/:id/delete", adminController.DeleteCategory)
+
 		admin.GET("/comments", adminController.ListComments)
 		admin.POST("/comments/:id/approve", adminController.ApproveComment)
 		admin.POST("/comments/:id/reject", adminController.RejectComment)

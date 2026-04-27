@@ -1,7 +1,12 @@
 package controllers
 
 import (
+	"fmt"
+	"io"
 	"net/http"
+	"os"
+	"path/filepath"
+	"time"
 	"yunnan-fengsu/config"
 	"yunnan-fengsu/middleware"
 	"yunnan-fengsu/models"
@@ -147,6 +152,21 @@ func (uc *UserController) UpdateProfile(c *gin.Context) {
 
 	user.Email = email
 	user.Nickname = nickname
+
+	file, header, err := c.Request.FormFile("avatar")
+	if err == nil {
+		defer file.Close()
+		filename := fmt.Sprintf("%d_%d_%s", userID, time.Now().Unix(), header.Filename)
+		uploadPath := filepath.Join(config.AppConfig.UploadPath, "avatars")
+		os.MkdirAll(uploadPath, 0755)
+		dst := filepath.Join(uploadPath, filename)
+		out, err := os.Create(dst)
+		if err == nil {
+			defer out.Close()
+			io.Copy(out, file)
+			user.Avatar = "/uploads/avatars/" + filename
+		}
+	}
 
 	if err := config.DB.Save(&user).Error; err != nil {
 		c.HTML(http.StatusInternalServerError, "profile.html", gin.H{

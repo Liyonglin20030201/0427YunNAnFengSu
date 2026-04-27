@@ -1,0 +1,104 @@
+{{define "content"}}
+{{template "admin/layout" .}}
+{{end}}
+
+{{define "admin/content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">
+            {{if .edit}}编辑分类{{else}}添加分类{{end}}
+        </h1>
+        <p class="text-muted">
+            {{if .edit}}修改现有的分类信息{{else}}添加新的风俗文化分类{{end}}
+        </p>
+    </div>
+    <a href="/admin/categories" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i>返回列表
+    </a>
+</div>
+
+{{if .error}}
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="fas fa-exclamation-circle me-2"></i>{{.error}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{end}}
+
+<div class="form-card">
+    <form action="{{if .edit}}/admin/categories/{{.category.ID}}{{else}}/admin/categories{{end}}" method="POST">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">分类名称 <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" value="{{.category.Name}}" placeholder="如：传统建筑、民族服饰等" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">URL别名</label>
+                    <input type="text" name="slug" class="form-control" value="{{.category.Slug}}" placeholder="留空将自动生成">
+                    <small class="text-muted">用于URL，如：architecture、clothing</small>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">图标 <span class="text-danger">*</span></label>
+                    <input type="text" name="icon" class="form-control" value="{{.category.Icon}}" placeholder="Font Awesome 图标类名" required>
+                    <small class="text-muted">使用Font Awesome图标，如：fa-home、fa-calendar、fa-utensils</small>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">排序</label>
+                    <input type="number" name="sort" class="form-control" value="{{.category.Sort}}" placeholder="数字越小越靠前">
+                    <small class="text-muted">数字越小排序越靠前</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <label class="form-label fw-bold">分类描述</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="简要描述这个分类的内容">{{.category.Description}}</textarea>
+        </div>
+        
+        <div class="mb-4 p-3 bg-light rounded">
+            <h6 class="fw-bold mb-2">常用图标参考：</h6>
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-home me-2"></i>fa-home (建筑)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-calendar me-2"></i>fa-calendar (节日)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-tshirt me-2"></i>fa-tshirt (服饰)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-utensils me-2"></i>fa-utensils (饮食)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-palette me-2"></i>fa-palette (艺术)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-hands me-2"></i>fa-hands (礼仪)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-book me-2"></i>fa-book (文化)
+                </div>
+                <div class="col-md-3 mb-2">
+                    <i class="fas fa-music me-2"></i>fa-music (音乐)
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-end gap-3">
+            <a href="/admin/categories" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i>取消
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-1"></i>
+                {{if .edit}}保存修改{{else}}创建分类{{end}}
+            </button>
+        </div>
+    </form>
+</div>
+{{end}}

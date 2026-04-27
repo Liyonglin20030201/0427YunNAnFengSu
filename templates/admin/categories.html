@@ -1,0 +1,82 @@
+{{define "content"}}
+{{template "admin/layout" .}}
+{{end}}
+
+{{define "admin/content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">分类管理</h1>
+        <p class="text-muted">管理网站的风俗文化分类</p>
+    </div>
+    <a href="/admin/categories/create" class="btn btn-primary">
+        <i class="fas fa-plus me-1"></i>添加分类
+    </a>
+</div>
+
+{{if .error}}
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="fas fa-exclamation-circle me-2"></i>{{.error}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{end}}
+
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>图标</th>
+                <th>分类名称</th>
+                <th>别名</th>
+                <th>描述</th>
+                <th>排序</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{if .categories}}
+            {{range .categories}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>
+                    <i class="fas {{.Icon}} fa-2x text-primary"></i>
+                </td>
+                <td>
+                    <div class="fw-bold">{{.Name}}</div>
+                </td>
+                <td>
+                    <span class="text-muted">{{.Slug}}</span>
+                </td>
+                <td>
+                    {{.Description | truncate 40}}
+                </td>
+                <td>{{.Sort}}</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a href="/category/{{.Slug}}" target="_blank" class="btn btn-outline-info btn-action" title="查看">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="/admin/categories/{{.ID}}/edit" class="btn btn-outline-primary btn-action" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form action="/admin/categories/{{.ID}}/delete" method="POST" class="d-inline" onsubmit="return confirm('确定要删除此分类吗？')">
+                            <button type="submit" class="btn btn-outline-danger btn-action" title="删除">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {{end}}
+            {{else}}
+            <tr>
+                <td colspan="7" class="text-center py-5 text-muted">
+                    <i class="fas fa-folder fa-3x mb-3"></i>
+                    <p>暂无分类</p>
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{end}}

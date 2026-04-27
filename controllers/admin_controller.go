@@ -521,3 +521,138 @@ func generateSlug(title string) string {
 	slug = strings.ReplaceAll(slug, "_", "-")
 	return slug
 }
+
+func (ac *AdminController) ListCategories(c *gin.Context) {
+	var categories []models.Category
+	config.DB.Order("sort asc").Find(&categories)
+
+	c.HTML(http.StatusOK, "admin/categories.html", gin.H{
+		"title":      "后台管理 - 分类管理",
+		"categories": categories,
+		"active":     "categories",
+	})
+}
+
+func (ac *AdminController) ShowCreateCategory(c *gin.Context) {
+	c.HTML(http.StatusOK, "admin/category_form.html", gin.H{
+		"title":    "后台管理 - 添加分类",
+		"category": models.Category{},
+		"active":   "categories",
+	})
+}
+
+func (ac *AdminController) CreateCategory(c *gin.Context) {
+	name := c.PostForm("name")
+	slug := c.PostForm("slug")
+	description := c.PostForm("description")
+	icon := c.PostForm("icon")
+	sort, _ := strconv.Atoi(c.PostForm("sort"))
+
+	if slug == "" {
+		slug = generateSlug(name)
+	}
+
+	category := models.Category{
+		Name:        name,
+		Slug:        slug,
+		Description: description,
+		Icon:        icon,
+		Sort:        sort,
+	}
+
+	if err := config.DB.Create(&category).Error; err != nil {
+		c.HTML(http.StatusInternalServerError, "admin/category_form.html", gin.H{
+			"title":    "后台管理 - 添加分类",
+			"category": category,
+			"error":    "创建失败：" + err.Error(),
+		})
+		return
+	}
+
+	c.Redirect(http.StatusFound, "/admin/categories")
+}
+
+func (ac *AdminController) ShowEditCategory(c *gin.Context) {
+	id := c.Param("id")
+
+	var category models.Category
+	if err := config.DB.First(&category, id).Error; err != nil {
+		c.HTML(http.StatusNotFound, "error.html", gin.H{
+			"message": "分类不存在",
+			"code":    404,
+		})
+		return
+	}
+
+	c.HTML(http.StatusOK, "admin/category_form.html", gin.H{
+		"title":    "后台管理 - 编辑分类",
+		"category": category,
+		"edit":     true,
+		"active":   "categories",
+	})
+}
+
+func (ac *AdminController) UpdateCategory(c *gin.Context) {
+	id := c.Param("id")
+
+	var category models.Category
+	if err := config.DB.First(&category, id).Error; err != nil {
+		c.HTML(http.StatusNotFound, "error.html", gin.H{
+			"message": "分类不存在",
+			"code":    404,
+		})
+		return
+	}
+
+	name := c.PostForm("name")
+	slug := c.PostForm("slug")
+	description := c.PostForm("description")
+	icon := c.PostForm("icon")
+	sort, _ := strconv.Atoi(c.PostForm("sort"))
+
+	if slug == "" {
+		slug = generateSlug(name)
+	}
+
+	category.Name = name
+	category.Slug = slug
+	category.Description = description
+	category.Icon = icon
+	category.Sort = sort
+
+	if err := config.DB.Save(&category).Error; err != nil {
+		c.HTML(http.StatusInternalServerError, "admin/category_form.html", gin.H{
+			"title":    "后台管理 - 编辑分类",
+			"category": category,
+			"edit":     true,
+			"error":    "更新失败：" + err.Error(),
+		})
+		return
+	}
+
+	c.Redirect(http.StatusFound, "/admin/categories")
+}
+
+func (ac *AdminController) DeleteCategory(c *gin.Context) {
+	id := c.Param("id")
+
+	var customCount int64
+	config.DB.Model(&models.Custom{}).Where("category_id = ?", id).Count(&customCount)
+	if customCount > 0 {
+		var categories []models.Category
+		config.DB.Order("sort asc").Find(&categories)
+		c.HTML(http.StatusBadRequest, "admin/categories.html", gin.H{
+			"title":      "后台管理 - 分类管理",
+			"categories": categories,
+			"error":      "该分类下还有内容，无法删除",
+		})
+		return
+	}
+
+	if err := config.DB.Delete(&models.Category{}, id).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "删除失败"})
+		return
+	}
+
+	c.Redirect(http.StatusFound, "/admin/categories")
+}

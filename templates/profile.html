@@ -59,7 +59,7 @@
                         </h5>
                     </div>
                     <div class="card-body">
-                        <form action="/profile" method="POST">
+                        <form action="/profile" method="POST" enctype="multipart/form-data">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label fw-bold">用户名</label>
@@ -74,6 +74,22 @@
                             <div class="mb-3">
                                 <label class="form-label fw-bold">邮箱</label>
                                 <input type="email" name="email" class="form-control" value="{{.user.Email}}">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">头像</label>
+                                <div class="d-flex align-items-center gap-4">
+                                    <div class="flex-shrink-0">
+                                        {{if .user.Avatar}}
+                                        <img src="{{.user.Avatar}}" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" alt="当前头像">
+                                        {{else}}
+                                        <i class="fas fa-user-circle fa-5x text-secondary"></i>
+                                        {{end}}
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="file" name="avatar" class="form-control" accept="image/*">
+                                        <small class="text-muted">支持 JPG、PNG、GIF 格式，建议尺寸 200x200 像素</small>
+                                    </div>
+                                </div>
                             </div>
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-save me-1"></i>保存修改
