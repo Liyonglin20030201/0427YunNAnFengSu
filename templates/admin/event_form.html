@@ -1,0 +1,101 @@
+{{define "content"}}
+{{template "admin/layout" .}}
+{{end}}
+
+{{define "admin/content"}}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-0">
+            {{if .edit}}编辑活动{{else}}添加活动{{end}}
+        </h1>
+        <p class="text-muted">
+            {{if .edit}}修改现有的活动信息{{else}}添加新的节日活动{{end}}
+        </p>
+    </div>
+    <a href="/admin/events" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i>返回列表
+    </a>
+</div>
+
+{{if .error}}
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="fas fa-exclamation-circle me-2"></i>{{.error}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{end}}
+
+<div class="form-card">
+    <form action="{{if .edit}}/admin/events/{{.event.ID}}{{else}}/admin/events{{end}}" method="POST" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-8 mb-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">活动标题 <span class="text-danger">*</span></label>
+                    <input type="text" name="title" class="form-control" value="{{.event.Title}}" placeholder="请输入活动标题" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">活动描述</label>
+                    <textarea name="description" class="form-control" rows="5" placeholder="请输入活动详细描述">{{.event.Description}}</textarea>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">关联风俗</label>
+                    <select name="custom_id" class="form-select">
+                        <option value="">不关联</option>
+                        {{range .customs}}
+                        <option value="{{.ID}}" {{if and $.event.CustomID (eq .ID $.event.CustomID)}}selected{{end}}>{{.Title}}</option>
+                        {{end}}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">开始日期 <span class="text-danger">*</span></label>
+                    <input type="date" name="start_date" class="form-control" 
+                           value="{{if not .event.StartDate.IsZero}}{{.event.StartDate.Format "2006-01-02"}}{{end}}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">结束日期</label>
+                    <input type="date" name="end_date" class="form-control" 
+                           value="{{if not .event.EndDate.IsZero}}{{.event.EndDate.Format "2006-01-02"}}{{end}}">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">活动地点</label>
+                    <input type="text" name="location" class="form-control" value="{{.event.Location}}" placeholder="如：昆明市、大理古城等">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">活动图片</label>
+                    {{if .event.Image}}
+                    <div class="mb-2">
+                        <img src="{{.event.Image}}" class="img-fluid rounded" style="max-height: 150px;">
+                    </div>
+                    {{end}}
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">状态</label>
+                    <select name="status" class="form-select">
+                        <option value="active" {{if eq .event.Status "active"}}selected{{end}}>活跃</option>
+                        <option value="inactive" {{if eq .event.Status "inactive"}}selected{{end}}>非活跃</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-end gap-3 mt-4">
+            <a href="/admin/events" class="btn btn-outline-secondary">
+                <i class="fas fa-times me-1"></i>取消
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-1"></i>
+                {{if .edit}}保存修改{{else}}创建活动{{end}}
+            </button>
+        </div>
+    </form>
+</div>
+{{end}}

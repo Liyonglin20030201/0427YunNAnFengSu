@@ -1,0 +1,250 @@
+{{define "content"}}
+{{template "base" .}}
+{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <div class="container">
+        <h1 class="display-5 fw-bold">活动日历</h1>
+        <p class="lead opacity-90 mt-2">了解云南近期的传统节庆活动</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 80px;">
+                    <div class="card-header bg-white border-bottom-0">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-fire me-2"></i>即将到来的活动
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {{if .upcomingEvents}}
+                        {{range .upcomingEvents}}
+                        <div class="event-card">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 text-center me-3">
+                                    <div class="bg-primary text-white rounded px-2 py-1" style="min-width: 60px;">
+                                        <div class="fw-bold fs-5">{{.StartDate.Day}}</div>
+                                        <div class="small">{{.StartDate.Month.String}}</div>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <a href="/events/{{.ID}}" class="text-decoration-none text-dark">
+                                        <h6 class="fw-bold mb-1">{{.Title}}</h6>
+                                    </a>
+                                    {{if .Location}}
+                                    <small class="text-muted">
+                                        <i class="fas fa-map-marker-alt me-1"></i>{{.Location}}
+                                    </small>
+                                    {{end}}
+                                </div>
+                            </div>
+                        </div>
+                        {{end}}
+                        {{else}}
+                        <div class="text-center py-4 text-muted">
+                            <i class="far fa-calendar fa-3x mb-3"></i>
+                            <p>暂无即将到来的活动</p>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="?year={{.prevYear}}&month={{.prevMonth}}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-chevron-left"></i> 上一月
+                            </a>
+                            <h5 class="fw-bold mb-0">
+                                <i class="fas fa-calendar-alt me-2"></i>{{.currentYear}}年 {{.currentMonth}}
+                            </h5>
+                            <a href="?year={{.nextYear}}&month={{.nextMonth}}" class="btn btn-outline-secondary btn-sm">
+                                下一月 <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body p-2">
+                        <div class="calendar-container">
+                            <table class="table table-bordered text-center calendar-table mb-0">
+                                <thead>
+                                    <tr class="bg-light">
+                                        <th class="text-danger">日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th class="text-danger">六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{range .calendar}}
+                                    <tr>
+                                        {{range .}}
+                                        <td class="calendar-day {{if not .IsCurrentMonth}}other-month{{end}} {{if .IsToday}}today{{end}}">
+                                            <div class="day-number {{if not .IsCurrentMonth}}text-muted{{end}}">{{.Day}}</div>
+                                            {{if .Events}}
+                                            <div class="day-events">
+                                                {{range .Events}}
+                                                <a href="/events/{{.ID}}" class="event-badge" title="{{.Title}}">
+                                                    {{if gt (len .Title) 6}}
+                                                    {{slice .Title 0 6}}...
+                                                    {{else}}
+                                                    {{.Title}}
+                                                    {{end}}
+                                                </a>
+                                                {{end}}
+                                            </div>
+                                            {{end}}
+                                        </td>
+                                        {{end}}
+                                    </tr>
+                                    {{end}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom-0">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-list me-2"></i>{{.currentYear}}年{{.currentMonth}}活动列表
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {{if .currentMonthEvents}}
+                        <div class="row g-4">
+                            {{range .currentMonthEvents}}
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    {{if .Image}}
+                                    <img src="{{.Image}}" class="card-img-top" style="height: 150px; object-fit: cover;" alt="{{.Title}}">
+                                    {{end}}
+                                    <div class="card-body">
+                                        <div class="d-flex mb-2">
+                                            <div class="bg-primary text-white rounded px-2 py-1 me-2 text-center" style="min-width: 50px;">
+                                                <div class="fw-bold">{{.StartDate.Day}}</div>
+                                                <div class="small">{{.StartDate.Month.String}}</div>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-0">{{.Title}}</h6>
+                                                {{if .Location}}
+                                                <small class="text-muted">
+                                                    <i class="fas fa-map-marker-alt me-1"></i>{{.Location}}
+                                                </small>
+                                                {{end}}
+                                            </div>
+                                        </div>
+                                        <p class="card-text text-muted small">{{.Description | truncate 100}}</p>
+                                    </div>
+                                    <div class="card-footer bg-white border-top-0">
+                                        <a href="/events/{{.ID}}" class="btn btn-outline-primary btn-sm w-100">
+                                            查看详情
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {{end}}
+                        </div>
+                        {{else}}
+                        <div class="text-center py-5 text-muted">
+                            <i class="far fa-calendar-xmark fa-4x mb-3"></i>
+                            <h5>本月暂无活动</h5>
+                            <p class="mt-2">敬请期待更多精彩活动</p>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-tags me-2"></i>分类导航
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-2">
+                            {{range .categories}}
+                            <div class="col-md-4">
+                                <a href="/category/{{.Slug}}" class="btn btn-outline-secondary w-100">
+                                    <i class="fas {{.Icon}} me-1"></i>{{.Name}}
+                                </a>
+                            </div>
+                            {{end}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .calendar-table {
+        table-layout: fixed;
+    }
+    
+    .calendar-table th {
+        padding: 10px;
+        font-weight: 600;
+    }
+    
+    .calendar-day {
+        min-height: 80px;
+        padding: 5px;
+        vertical-align: top;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .calendar-day:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .calendar-day.other-month {
+        background-color: #fafafa;
+    }
+    
+    .calendar-day.today {
+        background-color: #fff3cd;
+        border: 2px solid #ffc107;
+    }
+    
+    .day-number {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    
+    .day-events {
+        margin-top: 5px;
+    }
+    
+    .event-badge {
+        display: block;
+        font-size: 11px;
+        background-color: #8B4513;
+        color: white;
+        padding: 2px 5px;
+        border-radius: 3px;
+        margin-bottom: 2px;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .event-badge:hover {
+        background-color: #D2691E;
+        color: white;
+        text-decoration: none;
+    }
+</style>
+{{end}}
