@@ -1,0 +1,129 @@
+{{define "content"}}
+{{template "base" .}}
+{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <div class="container">
+        <h1 class="display-5 fw-bold">活动日历</h1>
+        <p class="lead opacity-90 mt-2">了解云南近期的传统节庆活动</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 80px;">
+                    <div class="card-header bg-white border-bottom-0">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-fire me-2"></i>即将到来的活动
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {{if .upcomingEvents}}
+                        {{range .upcomingEvents}}
+                        <div class="event-card">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0 text-center me-3">
+                                    <div class="bg-primary text-white rounded px-2 py-1" style="min-width: 60px;">
+                                        <div class="fw-bold fs-5">{{.StartDate.Day}}</div>
+                                        <div class="small">{{.StartDate.Month.String}}</div>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold mb-1">{{.Title}}</h6>
+                                    {{if .Location}}
+                                    <small class="text-muted">
+                                        <i class="fas fa-map-marker-alt me-1"></i>{{.Location}}
+                                    </small>
+                                    {{end}}
+                                </div>
+                            </div>
+                        </div>
+                        {{end}}
+                        {{else}}
+                        <div class="text-center py-4 text-muted">
+                            <i class="far fa-calendar fa-3x mb-3"></i>
+                            <p>暂无即将到来的活动</p>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom-0 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-calendar-alt me-2"></i>{{.currentMonth}}活动
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {{if .currentMonthEvents}}
+                        <div class="row g-4">
+                            {{range .currentMonthEvents}}
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    {{if .Image}}
+                                    <img src="{{.Image}}" class="card-img-top" style="height: 150px; object-fit: cover;" alt="{{.Title}}">
+                                    {{end}}
+                                    <div class="card-body">
+                                        <div class="d-flex mb-2">
+                                            <div class="bg-primary text-white rounded px-2 py-1 me-2 text-center" style="min-width: 50px;">
+                                                <div class="fw-bold">{{.StartDate.Day}}</div>
+                                                <div class="small">{{.StartDate.Month.String}}</div>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-0">{{.Title}}</h6>
+                                                {{if .Location}}
+                                                <small class="text-muted">
+                                                    <i class="fas fa-map-marker-alt me-1"></i>{{.Location}}
+                                                </small>
+                                                {{end}}
+                                            </div>
+                                        </div>
+                                        <p class="card-text text-muted small">{{.Description | truncate 100}}</p>
+                                    </div>
+                                    <div class="card-footer bg-white border-top-0">
+                                        <a href="/events/{{.ID}}" class="btn btn-outline-primary btn-sm w-100">
+                                            查看详情
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {{end}}
+                        </div>
+                        {{else}}
+                        <div class="text-center py-5 text-muted">
+                            <i class="far fa-calendar-xmark fa-4x mb-3"></i>
+                            <h5>本月暂无活动</h5>
+                            <p class="mt-2">敬请期待更多精彩活动</p>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-tags me-2"></i>分类导航
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-2">
+                            {{range .categories}}
+                            <div class="col-md-4">
+                                <a href="/category/{{.Slug}}" class="btn btn-outline-secondary w-100">
+                                    <i class="fas {{.Icon}} me-1"></i>{{.Name}}
+                                </a>
+                            </div>
+                            {{end}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{end}}

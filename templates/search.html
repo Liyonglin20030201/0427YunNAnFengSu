@@ -1,0 +1,136 @@
+{{define "content"}}
+{{template "base" .}}
+{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <div class="container">
+        <h1 class="display-5 fw-bold">搜索结果</h1>
+        {{if .keyword}}
+        <p class="lead opacity-90 mt-2">关键词："{{.keyword}}" - 共找到 {{.total}} 条结果</p>
+        {{else}}
+        <p class="lead opacity-90 mt-2">全部内容 - 共找到 {{.total}} 条结果</p>
+        {{end}}
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar-category">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-filter me-2"></i>筛选条件
+                    </h5>
+                    <form action="/search" method="GET" class="mb-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">关键词</label>
+                            <input type="text" name="keyword" class="form-control" value="{{.keyword}}" placeholder="输入关键词...">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-1"></i>搜索
+                        </button>
+                    </form>
+                    
+                    <hr>
+                    
+                    <h6 class="fw-bold mb-3">分类导航</h6>
+                    <div class="list-group">
+                        {{range .categories}}
+                        <a href="/category/{{.Slug}}" class="list-group-item">
+                            <i class="fas {{.Icon}} me-2"></i>{{.Name}}
+                        </a>
+                        {{end}}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-9">
+                {{if .customs}}
+                <div class="row g-4">
+                    {{range .customs}}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card custom-card h-100">
+                            <img src="{{if .Image}}{{.Image}}{{else}}https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yunnan%20traditional%20culture&image_size=square{{end}}" 
+                                 class="card-img-top" alt="{{.Title}}">
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2">{{.Category.Name}}</span>
+                                <h5 class="card-title">{{.Title}}</h5>
+                                <p class="card-text text-muted">{{.Description | truncate 80}}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-eye me-1"></i>{{.ViewCount}}
+                                    </small>
+                                    <div class="rating-stars">
+                                        {{if gt .Rating 0}}
+                                        <i class="fas fa-star text-warning"></i>
+                                        <span class="ms-1 text-muted">{{printf "%.1f" .Rating}}</span>
+                                        {{else}}
+                                        <span class="text-muted">暂无评分</span>
+                                        {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top-0">
+                                <a href="/custom/{{.Slug}}" class="btn btn-primary w-100">
+                                    查看详情
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+                
+                {{if gt .totalPages 1}}
+                <nav class="mt-5">
+                    <ul class="pagination pagination-custom justify-content-center">
+                        {{if gt .page 1}}
+                        <li class="page-item">
+                            <a class="page-link" href="?keyword={{.keyword}}&page={{sub .page 1}}">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        {{end}}
+                        
+                        {{for i := 1; i <= .totalPages; i++}}
+                        <li class="page-item {{if eq i .page}}active{{end}}">
+                            <a class="page-link" href="?keyword={{.keyword}}&page={{i}}">{{i}}</a>
+                        </li>
+                        {{end}}
+                        
+                        {{if lt .page .totalPages}}
+                        <li class="page-item">
+                            <a class="page-link" href="?keyword={{.keyword}}&page={{add .page 1}}">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                        {{end}}
+                    </ul>
+                </nav>
+                {{end}}
+                {{else}}
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-5x text-muted mb-4"></i>
+                    <h4 class="text-muted">未找到相关内容</h4>
+                    <p class="text-muted mt-2">
+                        {{if .keyword}}
+                        没有找到与 "{{.keyword}}" 相关的内容
+                        {{else}}
+                        暂无内容
+                        {{end}}
+                    </p>
+                    <div class="mt-4">
+                        <a href="/" class="btn btn-primary me-2">
+                            <i class="fas fa-home me-1"></i>返回首页
+                        </a>
+                        <a href="/search" class="btn btn-outline-secondary">
+                            <i class="fas fa-list me-1"></i>查看全部
+                        </a>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</section>
+{{end}}
