@@ -1,0 +1,156 @@
+{{define "content"}}
+{{template "admin/layout" .}}
+{{end}}
+
+{{define "admin/content"}}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h1 class="h3 mb-0">仪表盘</h1>
+        <p class="text-muted">欢迎使用云南风俗文化网后台管理系统</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50">总用户数</h6>
+                        <h2 class="fw-bold mb-0">{{.userCount}}</h2>
+                    </div>
+                    <i class="fas fa-users fa-3x text-white-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="#" class="text-white text-decoration-none small">
+                    <i class="fas fa-arrow-circle-right me-1"></i>查看详情
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50">风俗内容</h6>
+                        <h2 class="fw-bold mb-0">{{.customCount}}</h2>
+                    </div>
+                    <i class="fas fa-book fa-3x text-white-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="/admin/customs" class="text-white text-decoration-none small">
+                    <i class="fas fa-arrow-circle-right me-1"></i>管理内容
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-dark-50">总评论数</h6>
+                        <h2 class="fw-bold mb-0">{{.commentCount}}</h2>
+                    </div>
+                    <i class="fas fa-comments fa-3x text-dark-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="/admin/comments" class="text-dark text-decoration-none small">
+                    <i class="fas fa-arrow-circle-right me-1"></i>管理评论
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-danger text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50">待审核评论</h6>
+                        <h2 class="fw-bold mb-0">{{.pendingCommentCount}}</h2>
+                    </div>
+                    <i class="fas fa-flag fa-3x text-white-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="/admin/comments?status=pending" class="text-white text-decoration-none small">
+                    <i class="fas fa-arrow-circle-right me-1"></i>立即审核
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0">
+                    <i class="fas fa-chart-line me-2"></i>快速操作
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="/admin/customs/create" class="btn btn-outline-primary w-100 py-4">
+                            <i class="fas fa-plus-circle fa-2x d-block mb-2"></i>
+                            <span>添加风俗内容</span>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/admin/events/create" class="btn btn-outline-success w-100 py-4">
+                            <i class="fas fa-calendar-plus fa-2x d-block mb-2"></i>
+                            <span>添加活动</span>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="/admin/comments?status=pending" class="btn btn-outline-warning w-100 py-4">
+                            <i class="fas fa-flag fa-2x d-block mb-2"></i>
+                            <span>审核评论</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0">
+                    <i class="fas fa-info-circle me-2"></i>系统信息
+                </h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless table-sm">
+                    <tbody>
+                        <tr>
+                            <td class="text-muted">系统版本</td>
+                            <td class="fw-bold">1.0.0</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">活动数量</td>
+                            <td class="fw-bold">{{.eventCount}}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">PHP版本</td>
+                            <td class="fw-bold">Go 1.20+</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">数据库</td>
+                            <td class="fw-bold">MySQL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
